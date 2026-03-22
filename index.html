@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="DocuChat — Upload documents and ask questions answered by a local AI model via Ollama. Supports PDF, DOCX, and TXT files." />
+    <title>DocuChat — AI Document Q&A</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header id="app-header">
+      <div class="header-left">
+        <div class="logo-icon" id="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <h1 class="logo-text" id="logo-text">DocuChat</h1>
+      </div>
+      <div class="header-right">
+        <span class="powered-by">Powered by</span>
+        <a href="https://ollama.com" target="_blank" class="ollama-link" id="ollama-link">Ollama</a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="app-main">
+      <!-- Left Panel: Document Upload -->
+      <section class="panel document-panel" id="document-panel">
+        <div class="panel-header">
+          <h2>Document</h2>
+          <p class="panel-subtitle">Upload your notes, study materials, or documents</p>
+        </div>
+
+        <!-- Upload Zone -->
+        <div class="upload-zone" id="upload-zone">
+          <div class="upload-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="upload-text">Drop your document here or <span class="browse-link">click to browse</span></p>
+          <p class="upload-hint">Supports PDF, TXT, and DOCX (max 10MB)</p>
+          <input type="file" id="file-input" accept=".pdf,.txt,.docx" hidden />
+        </div>
+
+        <!-- File Info (shown after upload) -->
+        <div class="file-info hidden" id="file-info">
+          <div class="file-info-left">
+            <div class="file-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <div class="file-details">
+              <span class="file-name" id="file-name">document.pdf</span>
+              <span class="file-size" id="file-size">1.2 MB</span>
+            </div>
+          </div>
+          <button class="remove-file-btn" id="remove-file-btn" title="Remove file">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Status Messages -->
+        <div class="status-message hidden" id="status-message">
+          <span class="status-icon" id="status-icon"></span>
+          <span class="status-text" id="status-text"></span>
+        </div>
+
+        <!-- Setup Requirements -->
+        <div class="setup-box" id="setup-box">
+          <h3 class="setup-title">Setup Requirements</h3>
+          <p class="setup-subtitle">This app runs AI locally on your computer for privacy. You need:</p>
+          <ol class="setup-steps">
+            <li>
+              <span class="step-num">1</span>
+              Install <a href="https://ollama.com/download" target="_blank" class="neon-link">Ollama</a>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              Run <code>ollama pull llama3.2</code>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              Make sure Ollama is <span class="status-running" id="ollama-status">checking...</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Right Panel: Chat -->
+      <section class="panel chat-panel" id="chat-panel">
+        <div class="panel-header">
+          <h2>Chat</h2>
+          <p class="panel-subtitle">Ask questions about your <span class="neon-accent">document</span></p>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div class="chat-messages" id="chat-messages">
+          <!-- Empty State -->
+          <div class="chat-empty" id="chat-empty">
+            <div class="chat-empty-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>Upload a document to start</h3>
+            <p>Upload a PDF, TXT, or DOCX file and I'll help you understand its contents, answer questions, and summarize key points.</p>
+          </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-container" id="chat-input-container">
+          <input
+            type="text"
+            class="chat-input"
+            id="chat-input"
+            placeholder="Upload a document first..."
+            disabled
+          />
+          <button class="send-btn" id="send-btn" disabled title="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
