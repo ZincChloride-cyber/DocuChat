@@ -57,6 +57,85 @@ checkOllama();
 setInterval(checkOllama, 10000);
 
 // ============================================
+// Setup Guide Modal
+// ============================================
+const guideBtn = document.getElementById('guide-btn');
+const guideOverlay = document.getElementById('guide-overlay');
+const guideCloseBtn = document.getElementById('guide-close-btn');
+const guideCheckBtn = document.getElementById('guide-check-btn');
+const guideCheckResult = document.getElementById('guide-check-result');
+const copyCmdBtn = document.getElementById('copy-cmd-btn');
+const guideDetectedOs = document.getElementById('guide-detected-os');
+
+// Open / close
+guideBtn.addEventListener('click', () => {
+  guideOverlay.classList.remove('hidden');
+});
+
+guideCloseBtn.addEventListener('click', () => {
+  guideOverlay.classList.add('hidden');
+});
+
+guideOverlay.addEventListener('click', (e) => {
+  if (e.target === guideOverlay) {
+    guideOverlay.classList.add('hidden');
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !guideOverlay.classList.contains('hidden')) {
+    guideOverlay.classList.add('hidden');
+  }
+});
+
+// OS auto-detection
+function detectOS() {
+  const ua = navigator.userAgent.toLowerCase();
+  if (ua.includes('win')) return 'windows';
+  if (ua.includes('mac')) return 'mac';
+  if (ua.includes('linux')) return 'linux';
+  return null;
+}
+
+const detectedOS = detectOS();
+if (detectedOS) {
+  const btnId = `download-${detectedOS}`;
+  const btn = document.getElementById(btnId);
+  if (btn) btn.classList.add('recommended');
+
+  const names = { windows: 'Windows', mac: 'macOS', linux: 'Linux' };
+  guideDetectedOs.textContent = `We detected you're on ${names[detectedOS]}.`;
+}
+
+// Copy command
+copyCmdBtn.addEventListener('click', () => {
+  const cmd = document.getElementById('model-command').textContent;
+  navigator.clipboard.writeText(cmd).then(() => {
+    copyCmdBtn.innerHTML = '✓';
+    copyCmdBtn.style.color = 'var(--neon-green)';
+    setTimeout(() => {
+      copyCmdBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+      copyCmdBtn.style.color = '';
+    }, 2000);
+  });
+});
+
+// Check connection from guide
+guideCheckBtn.addEventListener('click', async () => {
+  guideCheckResult.textContent = 'Checking...';
+  guideCheckResult.className = 'guide-check-result';
+
+  const ok = await checkOllama();
+  if (ok) {
+    guideCheckResult.textContent = '✓ Connected! Ollama is running.';
+    guideCheckResult.className = 'guide-check-result success';
+  } else {
+    guideCheckResult.textContent = '✗ Not detected. Is Ollama running?';
+    guideCheckResult.className = 'guide-check-result fail';
+  }
+});
+
+// ============================================
 // File Upload
 // ============================================
 

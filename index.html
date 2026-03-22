@@ -26,6 +26,14 @@
         <h1 class="logo-text" id="logo-text">DocuChat</h1>
       </div>
       <div class="header-right">
+        <button class="guide-btn" id="guide-btn" title="How to set up Ollama">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          Setup Guide
+        </button>
         <span class="powered-by">Powered by</span>
         <a href="https://ollama.com" target="_blank" class="ollama-link" id="ollama-link">Ollama</a>
       </div>
@@ -142,6 +150,95 @@
         </div>
       </section>
     </main>
+
+    <!-- Setup Guide Modal -->
+    <div class="guide-overlay hidden" id="guide-overlay">
+      <div class="guide-modal" id="guide-modal">
+        <button class="guide-close-btn" id="guide-close-btn" title="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+
+        <div class="guide-header">
+          <div class="guide-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h2>Ollama Setup Guide</h2>
+          <p>Follow these steps to get your local AI running. It only takes a couple of minutes!</p>
+        </div>
+
+        <div class="guide-steps">
+          <!-- Step 1 -->
+          <div class="guide-step">
+            <div class="guide-step-number">1</div>
+            <div class="guide-step-content">
+              <h3>Download & Install Ollama</h3>
+              <p>Ollama is a free tool that runs AI models locally on your computer. No account needed.</p>
+              <div class="guide-os-links" id="guide-os-links">
+                <a href="https://ollama.com/download/windows" target="_blank" class="guide-download-btn" id="download-windows">
+                  <span class="os-icon">🪟</span> Windows
+                </a>
+                <a href="https://ollama.com/download/mac" target="_blank" class="guide-download-btn" id="download-mac">
+                  <span class="os-icon">🍎</span> macOS
+                </a>
+                <a href="https://ollama.com/download/linux" target="_blank" class="guide-download-btn" id="download-linux">
+                  <span class="os-icon">🐧</span> Linux
+                </a>
+              </div>
+              <p class="guide-detected-os" id="guide-detected-os"></p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="guide-step">
+            <div class="guide-step-number">2</div>
+            <div class="guide-step-content">
+              <h3>Download the AI Model</h3>
+              <p>After installing, open your <strong>Terminal</strong> (or <strong>Command Prompt</strong> on Windows) and run:</p>
+              <div class="guide-code-block">
+                <code id="model-command">ollama pull llama3.2</code>
+                <button class="guide-copy-btn" id="copy-cmd-btn" title="Copy command">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="guide-hint">⏳ This downloads ~2GB. It only needs to happen once.</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="guide-step">
+            <div class="guide-step-number">3</div>
+            <div class="guide-step-content">
+              <h3>Make Sure Ollama is Running</h3>
+              <p>Ollama usually starts automatically after install. If not, just open the Ollama app from your Start Menu or Applications folder.</p>
+              <div class="guide-check-row">
+                <button class="guide-check-btn" id="guide-check-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                  Check Connection
+                </button>
+                <span class="guide-check-result" id="guide-check-result"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-footer">
+          <p>That's it! Once connected, upload a document and start chatting. 🚀</p>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
